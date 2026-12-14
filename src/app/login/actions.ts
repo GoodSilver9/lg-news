@@ -11,7 +11,7 @@ import {
   readSessionKey,
   readSitePassword,
 } from "@/lib/auth/session";
-import { createRateLimiter } from "@/lib/rate-limit";
+import { clientKeyFrom, createRateLimiter } from "@/lib/rate-limit";
 
 const MAX_PASSWORD_LENGTH = 200;
 const LOGIN_ATTEMPTS = 8;
@@ -23,9 +23,9 @@ export interface LoginState {
 
 const loginLimiter = createRateLimiter({ limit: LOGIN_ATTEMPTS, windowMs: LOGIN_WINDOW_MS });
 
+/** 로그인 시도를 세는 기준. 보내는 쪽이 꾸밀 수 없는 접속 주소만 쓴다. */
 async function clientKey(): Promise<string> {
-  const forwarded = (await headers()).get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || "unknown";
+  return clientKeyFrom(await headers());
 }
 
 export async function login(_previous: LoginState, formData: FormData): Promise<LoginState> {

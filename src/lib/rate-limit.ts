@@ -17,6 +17,31 @@ export interface RateLimiter {
   size(): number;
 }
 
+/** 요청 헤더를 읽는 데 필요한 만큼만 적은 모양. Next.js 의 headers() 결과가 여기에 맞는다. */
+export interface HeaderReader {
+  get(name: string): string | null;
+}
+
+const UNKNOWN_CLIENT = "unknown";
+
+/**
+ * 횟수 제한의 기준으로 쓸 접속 주소.
+ * 보내는 쪽이 마음대로 채울 수 있는 값은 쓰지 않는다. 그런 값을 믿으면 주소를 바꿔 가며 제한을 피할 수 있다.
+ */
+export function clientKeyFrom(headers: HeaderReader): string {
+  // Vercel 이 직접 넣는 헤더. 요청에 같은 이름이 들어 있어도 덮어쓴다.
+  const fromPlatform = headers.get("x-real-ip") ?? headers.get("x-vercel-forwarded-for");
+  const platformAddress = fromPlatform?.split(",")[0]?.trim();
+  if (platformAddress) return platformAddress;
+
+  // 다른 프록시 뒤라면 맨 오른쪽 값이 우리 쪽 프록시가 본 주소다. 왼쪽 값은 보내는 쪽이 채울 수 있다.
+  const hops = (headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  return hops[hops.length - 1] ?? UNKNOWN_CLIENT;
+}
+
 export interface Cooldown {
   /** 다시 해도 될 때까지 남은 시간. 0이면 바로 해도 된다. */
   remainingMs(key: string): number;

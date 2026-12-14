@@ -1,10 +1,48 @@
 import { describe, expect, test } from "vitest";
-import { createCooldown, createRateLimiter } from "./rate-limit";
+import { clientKeyFrom, createCooldown, createRateLimiter } from "./rate-limit";
 
 const clock = (start = 1_000_000) => {
   let current = start;
   return { now: () => current, advance: (ms: number) => (current += ms) };
 };
+
+describe("clientKeyFrom", () => {
+  const headersOf = (values: Record<string, string>) => ({
+    get: (name: string) => values[name] ?? null,
+  });
+
+  test("플랫폼이 넣은 x-real-ip 를 쓴다", () => {
+    expect(clientKeyFrom(headersOf({ "x-real-ip": "203.0.113.7" }))).toBe("203.0.113.7");
+  });
+
+  test("보내는 쪽이 x-forwarded-for 를 꾸며도 x-real-ip 가 이긴다", () => {
+    const headers = headersOf({ "x-real-ip": "203.0.113.7", "x-forwarded-for": "1.1.1.1, 203.0.113.7" });
+
+    expect(clientKeyFrom(headers)).toBe("203.0.113.7");
+  });
+
+  test("x-real-ip 가 없으면 x-vercel-forwarded-for 를 쓴다", () => {
+    expect(clientKeyFrom(headersOf({ "x-vercel-forwarded-for": "198.51.100.4" }))).toBe("198.51.100.4");
+  });
+
+  test("x-forwarded-for 만 있으면 맨 오른쪽 값을 쓴다", () => {
+    const headers = headersOf({ "x-forwarded-for": "1.1.1.1, 2.2.2.2 , 198.51.100.9" });
+
+    expect(clientKeyFrom(headers)).toBe("198.51.100.9");
+  });
+
+  test("맨 왼쪽 값을 바꿔 가며 보내도 같은 이름으로 센다", () => {
+    const first = clientKeyFrom(headersOf({ "x-forwarded-for": "9.9.9.1, 198.51.100.9" }));
+    const second = clientKeyFrom(headersOf({ "x-forwarded-for": "9.9.9.2, 198.51.100.9" }));
+
+    expect(first).toBe(second);
+  });
+
+  test("아무 헤더도 없으면 unknown 으로 묶는다", () => {
+    expect(clientKeyFrom(headersOf({}))).toBe("unknown");
+    expect(clientKeyFrom(headersOf({ "x-forwarded-for": " , " }))).toBe("unknown");
+  });
+});
 
 describe("createCooldown", () => {
   test("시작하지 않은 이름은 바로 해도 된다", () => {
