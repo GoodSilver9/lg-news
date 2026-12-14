@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>소식통 포켓 시간표 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--gold:#E6A81C;--ink:#1B1916;--ivory:#F3EDDA;--red:#D63A1F;--green:#1E5A44;--hair:#D2C8A6;--cell:#8A7F63;--lift:#EAE2C8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden;margin:0}
+body{display:grid;grid-template-rows:64px 42px 1fr;padding:0 28px 24px;background:var(--gold);color:var(--ink);font:500 15px/1.4 "Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h2,h3,th,button{font:inherit}
+b{font-weight:700}
+a{color:inherit;text-decoration:none}
+ol{list-style:none}
+::selection{background:var(--ink);color:var(--gold)}
+.plate ::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 머리 */
+.top{display:flex;align-items:center;gap:16px}
+h1{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.top p{font-weight:400}
+.top .upd{margin-left:auto}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;min-width:76px;padding:0 12px;border:1.5px solid var(--ink);border-radius:5px;background:transparent;color:var(--ink);font-weight:700;cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--ivory)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{height:36px;padding:0 22px;background:var(--ink);color:var(--ivory)}
+.btn.pri:hover{background:#3A352D}
+.btn.done{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.btn.sm{height:26px;min-width:0;padding:0 10px;border-width:1px;font-weight:500}
+
+/* 회사 탭 */
+.tabs{display:flex;align-items:flex-end;gap:4px}
+.tab{display:flex;align-items:center;gap:10px;height:37px;padding:0 16px;border-radius:6px 6px 0 0;background:var(--ivory)}
+.tab:hover{background:#FBF7EA}
+.tab[aria-current]{height:42px;margin-right:10px;background:var(--ink);color:var(--ivory);font-weight:700}
+.n{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.nw{flex:none;width:11px;height:11px;background:var(--red)}
+
+/* 작업 영역 */
+main{display:grid;grid-template-rows:auto 1fr;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;background:var(--ivory)}
+.past{margin-top:18px}
+.plate{flex:none;display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;background:var(--ink);color:var(--ivory)}
+.plate h2{font-weight:900}
+.plate span{font-weight:400}
+.plate .sum{padding-left:14px;border-left:1px solid rgba(243,237,218,.45)}
+.key{display:flex;align-items:center;gap:7px;margin:0 88px 0 auto;font-weight:400}
+.key i{width:24px;height:14px;border:1px solid var(--cell);background:var(--ivory)}
+.key i.on{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ivory)}
+.key i:nth-of-type(2){margin-left:12px}
+
+/* 새로 올라온 기사: 시각표 */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{height:36px;border-bottom:2px solid var(--ink);font-weight:700;text-align:left;white-space:nowrap}
+td{height:52px;border-bottom:1px solid var(--hair);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--lift)}
+tr.brk td{border-top:2px solid var(--ink)}
+.tm{padding:0 14px 0 16px;text-align:right;font-weight:700}
+.tm span{font-weight:400}
+th.c{text-align:center}
+.t{padding-right:16px}
+.t a:hover,.day a:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+tr.new .t{font-weight:700}
+.o span{font-weight:400}
+.strip{display:flex}
+.strip i{width:42px;height:20px;border:1px solid var(--cell);border-left-width:0}
+.strip i:first-child{border-left-width:1px}
+.strip i.on{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ivory)}
+.act{padding-right:16px;text-align:right}
+.act .btn{min-width:86px}
+
+/* 지난 기사: 날짜 묶음 */
+.days{flex:1;display:grid;grid-template-columns:repeat(4,1fr);min-height:0}
+.day{border-left:1px solid var(--hair)}
+.day:first-child{border-left:0}
+.day h3{display:flex;align-items:center;height:34px;padding:0 16px;border-bottom:2px solid var(--ink);font-weight:900}
+.day li{padding:8px 16px;border-bottom:1px solid var(--hair)}
+.day li:last-child{border-bottom:0}
+.day a{display:block;word-break:keep-all}
+.day p{display:flex;align-items:center;justify-content:space-between;margin-top:3px;font-weight:400}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>소식통</h1>
+<p>12월 14일 월요일</p>
+<p class="upd">마지막 갱신 <b>10:34</b></p>
+<button class="btn pri" type="button">갱신</button>
+</header>
+<nav class="tabs" aria-label="회사">
+<a class="tab" href="#" aria-current="page">LG전자<span class="n" title="새 기사 3건"><i class="nw"></i>3</span></a>
+<a class="tab" href="#">삼성전자<span class="n" title="새 기사 7건"><i class="nw"></i>7</span></a>
+<a class="tab" href="#">SK하이닉스<span class="n" title="새 기사 5건"><i class="nw"></i>5</span></a>
+<a class="tab" href="#">현대자동차<span class="n" title="새 기사 2건"><i class="nw"></i>2</span></a>
+</nav>
+<main>
+<section class="pane" aria-labelledby="h-new">
+<div class="plate"><h2 id="h-new">새로 올라온 기사</h2><span>최근 24시간</span><span class="sum">소식 <b>6</b>건 · 기사 <b>41</b>건</span><p class="key"><i class="on"></i>보도함<i></i>보도 안 함</p></div>
+<table>
+<colgroup><col style="width:104px"><col style="width:84px"><col><col style="width:132px"><col span="12" style="width:42px"><col style="width:104px"></colgroup>
+<thead><tr><th class="tm">시각</th><th></th><th>제목</th><th>대표 매체</th><th class="c">연합</th><th class="c">조선</th><th class="c">동아</th><th class="c">한경</th><th class="c">매경</th><th class="c">이데</th><th class="c">헤럴</th><th class="c">지디</th><th class="c">뉴스1</th><th class="c">KBS</th><th class="c">SBS</th><th class="c">기타</th><th></th></tr></thead>
+<tbody>
+<tr class="new"><td class="tm">10:06</td><td><span class="n"><i class="nw"></i>새 기사</span></td><td class="t"><a href="#">빈 세탁통 흔들 때 물소리…LG 통돌이 속 염수 밸런서</a></td><td class="o">비건뉴스</td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 기타"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></td><td class="act"><button class="btn" type="button">복사</button></td></tr>
+<tr class="new"><td class="tm">10:00</td><td><span class="n"><i class="nw"></i>새 기사</span></td><td class="t"><a href="#">LG전자, 피지컬 AI 글로벌 안전 인증 획득…로봇 상용화 속도</a></td><td class="o">연합뉴스 <span>외 30곳</span></td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 연합, 조선, 동아, 이데, 헤럴, 지디, 기타"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span></td><td class="act"><button class="btn done" type="button"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.7 2.7L10 3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>복사함</button></td></tr>
+<tr class="new"><td class="tm">08:13</td><td><span class="n"><i class="nw"></i>새 기사</span></td><td class="t"><a href="#">LG전자, AI 냉각사업 가치 6조원…목표가 25만원 유지-iM</a></td><td class="o">마켓인</td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 기타"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></td><td class="act"><button class="btn" type="button">복사</button></td></tr>
+<tr class="brk"><td class="tm"><span>어제</span> 17:54</td><td></td><td class="t"><a href="#">중고도 아닌데 "LG 가전이 20만원대?"…깜짝 승부수 통했다</a></td><td class="o">한국경제</td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 한경"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td class="act"><button class="btn" type="button">복사</button></td></tr>
+<tr><td class="tm"><span>어제</span> 13:30</td><td></td><td class="t"><a href="#">‘외산 무덤’ 뚫은 LG전자…日·中 ‘베끼기 제품’ 제치고 초격차 돌풍</a></td><td class="o">디지털타임스</td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 기타"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></td><td class="act"><button class="btn" type="button">복사</button></td></tr>
+<tr><td class="tm"><span>어제</span> 10:00</td><td></td><td class="t"><a href="#">LG전자, TV로 보는 예술작품에 인도 컬렉션 35점 추가</a></td><td class="o">연합뉴스 <span>외 5곳</span></td>
+<td colspan="12"><span class="strip" role="img" aria-label="보도한 매체 연합, 지디, 기타"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span></td><td class="act"><button class="btn" type="button">복사</button></td></tr>
+</tbody>
+</table>
+</section>
+<section class="pane past" aria-labelledby="h-past">
+<div class="plate"><h2 id="h-past">지난 기사</h2><span>최근 7일</span></div>
+<div class="days">
+<section class="day"><h3>12일 토</h3><ol>
+<li><a href="#">삼성·LG, 고급 가전도 할인 경쟁…프리미엄 전략 시험대</a><p>Daum<button class="btn sm" type="button">복사</button></p></li>
+</ol></section>
+<section class="day"><h3>11일 금</h3><ol>
+<li><a href="#">‘LG전자 흉기난동 2명 부상’ 협력업체 직원, 1심 징역 8년</a><p>KBS 뉴스 외 2곳<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">류재철 LG전자 '로봇 사업 원년' 선언 무색, 표준 없는 액추에이터 시장서 일단 '샘플 공급'만</a><p>비즈니스포스트<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">LG CNS·LG엔솔·LG전자 침해조사 민관합동조사단 구성</a><p>보안뉴스<button class="btn sm" type="button">복사</button></p></li>
+</ol></section>
+<section class="day"><h3>10일 목</h3><ol>
+<li><a href="#">[단독]LG전자, 실리콘밸리에 해외 첫 로봇 전진기지… 북미시장 공략</a><p>동아일보<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">삼성전자도 제치고 ‘LG전자’ 앞다퉈 담아 [주식 초고수는 지금]</a><p>매일경제<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">LG전자 플래그십 D5, 2027년 새로운 시작을 알리는 ‘PREMIER OPENING’ 사전예약 진행</a><p>Chosunbiz<button class="btn sm" type="button">복사</button></p></li>
+</ol></section>
+<section class="day"><h3>9일 수</h3><ol>
+<li><a href="#">LG전자, 기능성 소재 사업 확대…연 6500톤 생산체제 구축</a><p>매일일보<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">올레드·미니 LED가 효자…LG전자, 프리미엄 TV 시장서 ‘질주’</a><p>매일일보<button class="btn sm" type="button">복사</button></p></li>
+<li><a href="#">LG전자 '항균 유리' 농식품 산업으로…농식품부 장관 표창</a><p>뉴스1 외 1곳<button class="btn sm" type="button">복사</button></p></li>
+</ol></section>
+</div>
+</section>
+</main>
+</body>
+</html>

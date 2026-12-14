@@ -1,0 +1,490 @@
+/* 새로 올라온 기사 한 줄 */
+.row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "when title action"
+    "when meta action"
+    ". bundle bundle";
+  column-gap: 20px;
+  align-items: baseline;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.when {
+  grid-area: when;
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.whenPrefix {
+  margin-right: 5px;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.title {
+  grid-area: title;
+  font: 600 var(--text-title) / 1.52 var(--font-serif);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.title a:hover,
+.itemTitle:hover,
+.bundleTitle:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-stamp);
+}
+
+/* 이미 열어 본 기사는 잉크가 옅어진다. */
+.title a:visited,
+.itemTitle:visited,
+.bundleTitle:visited {
+  color: var(--color-muted);
+}
+
+/* 형광펜: 지난번에 없던 소식의 제목에만 긋는다. 이 노랑은 여기에만 쓴다. */
+.highlight {
+  margin: 0 -0.36em;
+  padding: 0 0.36em;
+  border-radius: 0.9em 0.3em 0.7em 0.4em / 0.6em 0.9em 0.5em 0.8em;
+  background-image: linear-gradient(
+    100deg,
+    transparent 2px,
+    var(--color-highlight) 4px,
+    var(--color-highlight) calc(100% - 11px),
+    color-mix(in srgb, var(--color-highlight) 45%, transparent) calc(100% - 5px),
+    transparent calc(100% - 1px)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 66%;
+  background-size: 100% 76%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 처음 나타날 때 한 번만 긋는다. 다 그으면 이 이름을 떼어 내 줄이 옮겨져도 다시 그리지 않는다. */
+.draw {
+  animation: mark var(--duration-mark) var(--ease-out-expo) var(--mark-delay, 0ms) backwards;
+}
+
+@keyframes mark {
+  from {
+    background-size: 0% 76%;
+  }
+}
+
+.meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  min-height: 24px;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 0.84375rem;
+}
+
+.outlet {
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+.fresh {
+  padding: 0 6px;
+  border: 1px solid var(--color-stamp);
+  border-radius: 4px;
+  color: var(--color-stamp);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 24px;
+  padding: 0 5px 0 9px;
+  border: 1px solid var(--color-stamp-rule);
+  border-radius: 12px;
+  background: none;
+  color: var(--color-stamp);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.fold:hover {
+  border-color: var(--color-stamp);
+}
+
+.fold[aria-expanded="true"] {
+  background: var(--color-stamp-soft);
+}
+
+.chevron {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  transition: transform var(--duration-fast) ease-out;
+}
+
+.fold[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.action {
+  grid-area: action;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-raised);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    transform var(--duration-fast) ease-out;
+}
+
+.copy:hover,
+.copy.copied {
+  border-color: var(--color-stamp);
+  color: var(--color-stamp);
+}
+
+.copy:active,
+.ghost:active {
+  transform: translateY(1px);
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    transform var(--duration-fast) ease-out;
+}
+
+.ghost:hover {
+  background: var(--color-rule);
+  color: var(--color-ink);
+}
+
+.ghost.copied {
+  color: var(--color-stamp);
+}
+
+/* 복사하지 못했을 때. 마우스가 올라가 있어도 이 색이 이긴다. */
+.copy.failed,
+.copy.failed:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.ghost.failed,
+.ghost.failed:hover {
+  color: var(--color-danger);
+}
+
+/* 펼친 묶음: 같은 소식을 쓴 다른 기사 */
+.bundle {
+  grid-area: bundle;
+  margin-top: 10px;
+  padding: 4px 6px 2px 16px;
+  border-radius: var(--radius-panel);
+  background: var(--color-fold);
+  animation: unfold var(--duration-normal) var(--ease-out-expo);
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.bundleItem {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.84375rem;
+}
+
+.bundleList:last-child > .bundleItem:last-child {
+  border-bottom: 0;
+}
+
+.bundleSource {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  column-gap: 12px;
+  align-items: baseline;
+}
+
+.bundleSource .outlet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bundleTime {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.bundleTitle {
+  font: 500 var(--text-base) / 1.45 var(--font-serif);
+}
+
+.rest {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-stamp);
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+
+.rest:hover {
+  text-decoration: underline;
+}
+
+/* 지난 기사: 날짜 도장 아래에 묶는다 */
+.day {
+  margin-top: 22px;
+}
+
+.dayHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3px;
+  color: var(--color-muted);
+  font: 400 0.84375rem / 1 var(--font-sans);
+}
+
+.stamp {
+  padding: 5px 8px;
+  border: 1.5px solid var(--color-stamp);
+  border-radius: 3px;
+  color: var(--color-stamp);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transform: rotate(-1.4deg);
+}
+
+.day:nth-child(odd) .stamp {
+  transform: rotate(1deg);
+}
+
+.item {
+  padding: 8px 0 7px;
+}
+
+.itemTitle {
+  font: 600 var(--text-item) / 1.5 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.itemMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  min-height: 28px;
+  margin-top: 1px;
+  color: var(--color-muted);
+  font-size: 0.84375rem;
+}
+
+.itemMeta .ghost {
+  margin: 0 -9px 0 auto;
+}
+
+.item .bundle {
+  margin-top: 6px;
+  background: var(--color-paper);
+}
+
+.item .bundleItem {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "source copy"
+    "title title";
+  row-gap: 2px;
+  padding: 8px 0;
+}
+
+.item .bundleSource {
+  grid-area: source;
+  display: flex;
+  gap: 8px;
+}
+
+.item .bundleTitle {
+  grid-area: title;
+}
+
+.pastNote {
+  margin-top: 20px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 639px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "when when"
+      "title title"
+      "meta action"
+      "bundle bundle";
+    column-gap: 10px;
+    padding: 13px 0 12px;
+  }
+
+  .when {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    text-align: left;
+  }
+
+  .whenPrefix {
+    margin-right: 4px;
+  }
+
+  .title {
+    margin-top: 1px;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .meta {
+    margin-top: 7px;
+  }
+
+  .action {
+    align-self: end;
+  }
+
+  .bundle {
+    padding: 4px 6px 2px 12px;
+  }
+
+  .bundleItem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "source copy"
+      "title title";
+    row-gap: 2px;
+    padding: 8px 0;
+  }
+
+  .bundleSource {
+    grid-area: source;
+    display: flex;
+    gap: 8px;
+  }
+
+  .bundleTitle {
+    grid-area: title;
+  }
+}
+
+@media (pointer: coarse) {
+  .fold {
+    position: relative;
+    height: 30px;
+    padding-left: 11px;
+    border-radius: 15px;
+  }
+
+  .ghost {
+    position: relative;
+    height: 34px;
+  }
+
+  .copy {
+    position: relative;
+    height: 36px;
+  }
+
+  .rest {
+    height: 44px;
+  }
+
+  /* 보이는 크기는 그대로 두고 누르는 자리만 44px로 넓힌다. */
+  .fold::after,
+  .ghost::after,
+  .copy::after {
+    position: absolute;
+    content: "";
+  }
+
+  .fold::after {
+    inset: -7px 0;
+  }
+
+  .ghost::after {
+    inset: -5px 0;
+  }
+
+  .copy::after {
+    inset: -4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  .bundle {
+    animation: none;
+  }
+}

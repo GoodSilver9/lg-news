@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:00:54Z",
+  "title": "Design System: 소식통",
+  "extensions": {
+    "colorMeta": {
+      "binder": {
+        "role": "primary",
+        "displayName": "Binder Teal-Navy",
+        "canonical": "#0e3a45",
+        "tonalRamp": ["#000e13", "#0c2b33", "#264b55", "#446d79", "#66919d", "#8cb6c2", "#b2d8e4", "#d5f5ff"]
+      },
+      "binder-tint": {
+        "role": "primary",
+        "displayName": "Binder Tint",
+        "canonical": "#a9c4c7",
+        "tonalRamp": ["#040d0f", "#192a2c", "#34494c", "#536b6e", "#758f92", "#9ab3b6", "#bfd6d9", "#def3f5"]
+      },
+      "binder-soft": {
+        "role": "primary",
+        "displayName": "Binder Soft",
+        "canonical": "#c5d8da",
+        "tonalRamp": ["#060d0d", "#1d292a", "#3a484a", "#596a6b", "#7b8d8f", "#a0b2b4", "#c4d5d6", "#e3f2f3"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Copy-Paper White",
+        "canonical": "#f6f8f7",
+        "tonalRamp": ["#0b0b0b", "#262726", "#444545", "#656666", "#888a89", "#acaead", "#d0d1d0", "#edefee"]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0b0b0b", "#262626", "#454545", "#666666", "#898989", "#aeaeae", "#d1d1d1", "#eeeeee"]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk Tint",
+        "canonical": "#e7edec",
+        "tonalRamp": ["#090c0b", "#242727", "#424645", "#626766", "#858a8a", "#aaafae", "#cdd2d1", "#ebefef"]
+      },
+      "fold": {
+        "role": "neutral",
+        "displayName": "Fold Grey",
+        "canonical": "#eaefee",
+        "tonalRamp": ["#0a0c0b", "#242727", "#424645", "#636766", "#868a89", "#aaafae", "#ced2d1", "#ecefef"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#191c20",
+        "tonalRamp": ["#0a0b0d", "#24272a", "#424549", "#63666b", "#86898f", "#aaaeb3", "#ced1d6", "#ebeff3"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#2c363b",
+        "tonalRamp": ["#070c0e", "#20282b", "#3d474b", "#5d686d", "#808b91", "#a5b0b6", "#c8d3d8", "#e7f0f5"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#536168",
+        "tonalRamp": ["#060c0f", "#1f282d", "#3b474d", "#5b6970", "#7d8c93", "#a2b1b8", "#c6d3da", "#e5f1f7"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#d8dfde",
+        "tonalRamp": ["#090c0b", "#232727", "#414646", "#616767", "#848b8a", "#a9afaf", "#ccd2d1", "#eaf0ef"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#bfcac9",
+        "tonalRamp": ["#080c0c", "#212827", "#3f4746", "#5f6868", "#818c8b", "#a6b0af", "#cad3d2", "#e8f0f0"]
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#f4ff3d",
+        "tonalRamp": ["#0b0c00", "#272902", "#464905", "#676c07", "#8a9108", "#afb817", "#d2dc40", "#eff97d"]
+      },
+      "stamp": {
+        "role": "secondary",
+        "displayName": "Stamp Blue",
+        "canonical": "#2443c9",
+        "tonalRamp": ["#010134", "#080f73", "#1931a8", "#3156d9", "#557ffa", "#8aabfe", "#bdd1ff", "#e7eeff"]
+      },
+      "stamp-soft": {
+        "role": "secondary",
+        "displayName": "Stamp Wash",
+        "canonical": "#e1e7fa",
+        "tonalRamp": ["#090b12", "#232631", "#404452", "#616676", "#83899a", "#a8adbf", "#cbd0e0", "#eaeefc"]
+      },
+      "stamp-rule": {
+        "role": "secondary",
+        "displayName": "Stamp Rule",
+        "canonical": "#b9c4ec",
+        "tonalRamp": ["#070a19", "#1f253c", "#3c4361", "#5b6487", "#7d87ad", "#a2acd1", "#c6d0f2", "#e9eeff"]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger Red",
+        "canonical": "#a8271f",
+        "tonalRamp": ["#1f0000", "#500001", "#830c09", "#b13329", "#db594b", "#ff8576", "#febfb6", "#fee9e5"]
+      },
+      "danger-soft": {
+        "role": "error",
+        "displayName": "Danger Wash",
+        "canonical": "#fbeceb",
+        "tonalRamp": ["#0f0a09", "#2c2424", "#4d4241", "#6f6362", "#938585", "#b8aaa9", "#dacecd", "#f7ebeb"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The wordmark on the lock sheet and the not-found sheet." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The wordmark in the masthead." },
+      "headline": { "displayName": "Headline", "purpose": "The \"새로 올라온 기사\" heading. It drops to 1.25rem under 640px. The \"지난 기사\" heading uses the same style at 1.125rem." },
+      "title": { "displayName": "Title", "purpose": "Story titles in the paper column, with text-wrap: pretty. Under 640px the size is 1.0625rem at 1.5." },
+      "title-past": { "displayName": "Title, past", "purpose": "Story titles in the desk column." },
+      "title-bundle": { "displayName": "Title, bundle", "purpose": "Titles inside an opened bundle." },
+      "body": { "displayName": "Body", "purpose": "The base for all interface text. Korean wraps with word-break: keep-all and overflow-wrap: anywhere." },
+      "tab": { "displayName": "Tab", "purpose": "Company tab labels. The selected tab is 700." },
+      "time": { "displayName": "Time", "purpose": "The time column of a story row, in tabular numerals (font-variant-numeric: tabular-nums in the build)." },
+      "meta": { "displayName": "Meta", "purpose": "The outlet line, bundle rows, past-item meta and the weekday beside a date stamp. Outlet names inside it are 600 in soft ink." },
+      "label": { "displayName": "Label", "purpose": "갱신, 다시 받아오기 and the \"비밀번호\" field label." },
+      "label-sm": { "displayName": "Label, small", "purpose": "The 복사 button and the \"더 보기\" buttons." },
+      "label-xs": { "displayName": "Label, extra small", "purpose": "The fold chip. The ghost copy button uses this size at 500 and the \"새 소식\" badge uses it at 700." },
+      "stamp": { "displayName": "Stamp", "purpose": "Date stamps and the \"팀 전용\" stamp." }
+    },
+    "shadows": [
+      { "name": "paper-edge", "value": "14px 0 30px -14px rgb(14 58 69 / 0.3)", "purpose": "The paper column lying over the desk column at 1100px and wider." },
+      { "name": "paper-edge-stacked", "value": "0 14px 30px -14px rgb(14 58 69 / 0.3)", "purpose": "The same edge at 1099px and below, where the paper sits above the desk column and the shadow falls downward." },
+      { "name": "toast", "value": "0 10px 24px -8px rgb(14 58 69 / 0.45)", "purpose": "The refresh toast floating over the page." },
+      { "name": "lock-sheet", "value": "0 28px 48px -22px rgb(3 20 25 / 0.7)", "purpose": "The paper sheet on the binder ground of the lock screen and the not-found screen." }
+    ],
+    "motion": [
+      { "name": "duration-fast", "value": "150ms", "purpose": "Every hover, press and chevron transition on a control, with ease-out." },
+      { "name": "duration-normal", "value": "220ms", "purpose": "The bundle unfold and the toast rise." },
+      { "name": "duration-mark", "value": "520ms", "purpose": "The highlighter stroke." },
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing for the highlighter stroke, the bundle unfold and the toast rise." },
+      { "name": "mark", "value": "mark var(--duration-mark) var(--ease-out-expo) var(--mark-delay, 0ms) backwards", "purpose": "The one authored motion. The highlighter band grows from background-size 0% 76% to 100% 76% once when a story is newly marked. Rows start 70ms apart, up to eight steps. The class is removed when the stroke ends. Off under prefers-reduced-motion." },
+      { "name": "unfold", "value": "unfold var(--duration-normal) var(--ease-out-expo)", "purpose": "An opened bundle enters from opacity 0 and translateY(-4px). Off under prefers-reduced-motion." },
+      { "name": "rise", "value": "rise var(--duration-normal) var(--ease-out-expo)", "purpose": "The toast enters from opacity 0 and translateY(8px)." },
+      { "name": "spin", "value": "spin 0.9s linear infinite", "purpose": "The refresh icon turns while a refresh is in flight." },
+      { "name": "pulse", "value": "pulse 1.2s ease-in-out infinite alternate", "purpose": "Skeleton bars move between 50% and full opacity while stories load." },
+      { "name": "press", "value": "translateY(1px)", "purpose": "The active state of 갱신, 복사, ghost copy, 다시 받아오기 and 열기, over duration-fast. The fold chip, the \"더 보기\" buttons and the tabs have no pressed state." },
+      { "name": "reduced-motion", "value": "animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms", "purpose": "Applied to every element under prefers-reduced-motion: reduce. The mark and unfold animations are also set to none." }
+    ],
+    "breakpoints": [
+      { "name": "single-column", "value": "1099px", "purpose": "max-width. The work area becomes one column, the paper shadow falls downward and today's date leaves the tab bar." },
+      { "name": "phone", "value": "639px", "purpose": "max-width. The gutter is 16px, the masthead is 48px and story rows restack with the time above the title." },
+      { "name": "sheet-narrow", "value": "479px", "purpose": "max-width. The lock sheet padding is 28px 22px 24px." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Refresh Button",
+      "kind": "button",
+      "refersTo": "button-refresh",
+      "description": "갱신, the primary action of the board, at the right end of the binder masthead. Shown on the binder ground it lives on.",
+      "html": "<span class=\"ds-refresh-ground\"><button class=\"ds-btn-refresh\" type=\"button\"><svg class=\"ds-btn-refresh-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg>갱신</button></span>",
+      "css": ".ds-refresh-ground { display: inline-flex; padding: 9px 12px; background: var(--color-binder); } .ds-btn-refresh { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 11px; border: 0; border-radius: 8px; background: var(--color-paper); color: var(--color-ink); font: 600 var(--text-sm) / 1.5 var(--font-sans); cursor: pointer; transition: background-color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-btn-refresh:hover { background: var(--color-paper-raised); } .ds-btn-refresh:active { transform: translateY(1px); } .ds-btn-refresh:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; } .ds-btn-refresh[aria-busy='true'] { background: var(--color-binder-soft); } .ds-btn-refresh-icon { width: 15px; height: 15px; flex: none; }"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "복사, one per story row in the paper column. It copies the title and link, then reads \"복사함\" or \"복사 안 됨\" for 2.4 seconds.",
+      "html": "<button class=\"ds-btn-copy\" type=\"button\" aria-label=\"제목과 링크 복사\"><svg class=\"ds-btn-copy-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>복사</button>",
+      "css": ".ds-btn-copy { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-paper-raised); color: var(--color-ink); font: 600 0.84375rem / 1.5 var(--font-sans); white-space: nowrap; cursor: pointer; transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-btn-copy:hover, .ds-btn-copy.ds-is-copied { border-color: var(--color-stamp); color: var(--color-stamp); } .ds-btn-copy:active { transform: translateY(1px); } .ds-btn-copy:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-btn-copy-icon { width: 15px; height: 15px; flex: none; }"
+    },
+    {
+      "name": "Ghost Copy Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The copy action in past items and bundle rows, with no fill and no border.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\" aria-label=\"제목과 링크 복사\"><svg class=\"ds-btn-ghost-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>복사</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border: 0; border-radius: 6px; background: none; color: var(--color-muted); font: 500 var(--text-xs) / 1.5 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-btn-ghost:hover { background: var(--color-rule); color: var(--color-ink); } .ds-btn-ghost.ds-is-copied { color: var(--color-stamp); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-btn-ghost-icon { width: 15px; height: 15px; flex: none; }"
+    },
+    {
+      "name": "Open Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "열기 on the lock sheet, as wide as the sheet. The not-found link uses the same style.",
+      "html": "<div class=\"ds-btn-binder-frame\"><button class=\"ds-btn-binder\" type=\"button\">열기</button></div>",
+      "css": ".ds-btn-binder-frame { display: grid; width: min(100%, 328px); } .ds-btn-binder { display: grid; place-items: center; height: 46px; border: 0; border-radius: 8px; background: var(--color-binder); color: var(--color-paper); font: 700 1rem / 1.5 var(--font-sans); cursor: pointer; transition: background-color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-btn-binder:hover { background: #165466; } .ds-btn-binder:active { transform: translateY(1px); } .ds-btn-binder:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-btn-binder[aria-busy='true'] { background: var(--color-muted); }"
+    },
+    {
+      "name": "Password Field",
+      "kind": "input",
+      "refersTo": "input-password",
+      "description": "The one field in the build, the team password on the lock sheet, with its label and a reserved error line.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-field-password\">비밀번호</label><input class=\"ds-field-input\" id=\"ds-field-password\" type=\"password\" autocomplete=\"off\" aria-describedby=\"ds-field-error\"><p class=\"ds-field-error\" id=\"ds-field-error\"></p></div>",
+      "css": ".ds-field { display: grid; gap: 8px; width: min(100%, 328px); color: var(--color-ink); font: 400 var(--text-sm) / 1.5 var(--font-sans); } .ds-field-label { font-weight: 600; } .ds-field-input { height: 46px; padding: 0 14px; border: 1px solid var(--color-muted); border-radius: 8px; background: var(--color-paper-raised); color: var(--color-ink); font: inherit; font-size: 1rem; caret-color: var(--color-stamp); transition: border-color var(--duration-fast) ease-out; } .ds-field-input:hover { border-color: var(--color-ink); } .ds-field-input:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-field-input[aria-invalid='true'] { border-color: var(--color-danger); } .ds-field-error { min-height: 21px; margin: 0; color: var(--color-danger); }"
+    },
+    {
+      "name": "Company Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Index tabs along the bottom edge of the binder header. The selected tab is paper white and joins the sheet below. Tabs carry no counts.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"회사\"><a class=\"ds-tab\" href=\"#\" aria-current=\"page\">LG전자</a><a class=\"ds-tab\" href=\"#\">삼성전자</a><a class=\"ds-tab\" href=\"#\">SK하이닉스</a><a class=\"ds-tab\" href=\"#\">현대자동차</a></nav>",
+      "css": ".ds-tabs { display: flex; align-items: flex-end; gap: 2px; height: var(--tabs-height); padding: 0 40px 0 30px; background: var(--color-binder); overflow-x: auto; scrollbar-width: none; } .ds-tab { display: inline-flex; align-items: center; height: var(--tabs-height); padding: 0 20px; border-radius: 9px 9px 0 0; color: var(--color-binder-soft); font: 500 var(--text-base) / 1.5 var(--font-sans); text-decoration: none; white-space: nowrap; transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out; } .ds-tab:hover { background: rgb(246 248 247 / 0.1); color: var(--color-paper); } .ds-tab:focus-visible { outline: 2px solid var(--color-paper); outline-offset: -3px; } .ds-tab[aria-current='page'] { background: var(--color-paper); color: var(--color-ink); font-weight: 700; } .ds-tab[aria-current='page']:focus-visible { outline-color: var(--color-stamp); }"
+    },
+    {
+      "name": "Fold Chip",
+      "kind": "chip",
+      "refersTo": "chip-fold",
+      "description": "\"외 77곳\" opens the other articles about the same story. The number equals the rows it reveals.",
+      "html": "<button class=\"ds-chip-fold\" type=\"button\" aria-expanded=\"false\">외 77곳<svg class=\"ds-chip-fold-chevron\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-chip-fold { display: inline-flex; align-items: center; gap: 1px; height: 24px; padding: 0 5px 0 9px; border: 1px solid var(--color-stamp-rule); border-radius: 12px; background: none; color: var(--color-stamp); font: 600 var(--text-xs) / 1.5 var(--font-sans); white-space: nowrap; cursor: pointer; transition: border-color var(--duration-fast) ease-out, background-color var(--duration-fast) ease-out; } .ds-chip-fold:hover { border-color: var(--color-stamp); } .ds-chip-fold[aria-expanded='true'] { background: var(--color-stamp-soft); } .ds-chip-fold:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-chip-fold-chevron { width: 15px; height: 15px; flex: none; transition: transform var(--duration-fast) ease-out; } .ds-chip-fold[aria-expanded='true'] .ds-chip-fold-chevron { transform: rotate(180deg); }"
+    },
+    {
+      "name": "Story Row with Highlighter",
+      "kind": "custom",
+      "refersTo": "highlight",
+      "description": "The signature. A new story's serif title sits on the highlighter band, which draws once, and the outlet line starts with the \"새 소식\" badge.",
+      "html": "<div class=\"ds-story\"><time class=\"ds-story-when\" datetime=\"11:58\">11:58</time><h3 class=\"ds-story-title\"><a class=\"ds-story-link\" href=\"#\"><span class=\"ds-highlight\">LG전자, 로봇용 피지컬 AI 글로벌 안전 인증 획득</span></a></h3><p class=\"ds-story-meta\"><span class=\"ds-badge-new\">새 소식</span><span class=\"ds-story-outlet\">아이티데일리</span></p></div>",
+      "css": ".ds-story { display: grid; grid-template-columns: 78px minmax(0, 1fr); grid-template-areas: 'when title' 'when meta'; column-gap: 20px; align-items: baseline; padding: 14px 0 12px; border-bottom: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-sm) / 1.5 var(--font-sans); } .ds-story-when { grid-area: when; font-size: var(--text-base); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; } .ds-story-title { grid-area: title; margin: 0; font: 600 var(--text-title) / 1.52 var(--font-serif); letter-spacing: -0.012em; text-wrap: pretty; } .ds-story-link { color: inherit; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.24em; } .ds-story-link:hover { text-decoration: underline; text-decoration-color: var(--color-stamp); } .ds-story-link:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-highlight { margin: 0 -0.36em; padding: 0 0.36em; border-radius: 0.9em 0.3em 0.7em 0.4em / 0.6em 0.9em 0.5em 0.8em; background-image: linear-gradient(100deg, transparent 2px, var(--color-highlight) 4px, var(--color-highlight) calc(100% - 11px), color-mix(in srgb, var(--color-highlight) 45%, transparent) calc(100% - 5px), transparent calc(100% - 1px)); background-repeat: no-repeat; background-position: 0 66%; background-size: 100% 76%; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: ds-mark var(--duration-mark) var(--ease-out-expo) backwards; } @keyframes ds-mark { from { background-size: 0% 76%; } } @media (prefers-reduced-motion: reduce) { .ds-highlight { animation: none; } } .ds-story-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-height: 24px; margin: 3px 0 0; color: var(--color-muted); font-size: 0.84375rem; } .ds-badge-new { padding: 0 6px; border: 1px solid var(--color-stamp); border-radius: 4px; color: var(--color-stamp); font-size: var(--text-xs); font-weight: 700; line-height: 19px; } .ds-story-outlet { color: var(--color-ink-soft); font-weight: 600; }"
+    },
+    {
+      "name": "Date Stamp",
+      "kind": "custom",
+      "refersTo": "date-stamp",
+      "description": "A tilted rubber date stamp that opens each day group in the desk column, followed by the weekday in muted text.",
+      "html": "<h3 class=\"ds-day-head\"><time class=\"ds-date-stamp\" datetime=\"2026-12-13\">2026.12.13 日</time>일요일</h3>",
+      "css": ".ds-day-head { display: flex; align-items: center; gap: 10px; margin: 0 0 3px; color: var(--color-muted); font: 400 0.84375rem / 1 var(--font-sans); } .ds-date-stamp { padding: 5px 8px; border: 1.5px solid var(--color-stamp); border-radius: 3px; color: var(--color-stamp); font-size: var(--text-xs); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; transform: rotate(-1.4deg); }"
+    },
+    {
+      "name": "Bundle Panel",
+      "kind": "card",
+      "refersTo": "bundle-panel",
+      "description": "The other articles about a story, opened inline under its row. Fold grey on the paper column and paper white on the desk column.",
+      "html": "<div class=\"ds-bundle\"><ol class=\"ds-bundle-list\"><li class=\"ds-bundle-item\"><span class=\"ds-bundle-source\"><span class=\"ds-bundle-outlet\">NSP통신</span><time class=\"ds-bundle-time\" datetime=\"11:43\">11:43</time></span><a class=\"ds-bundle-title\" href=\"#\">LG전자, 로봇 피지컬 AI ‘UL 3115’ 안전 인증 획득</a><button class=\"ds-bundle-copy\" type=\"button\" aria-label=\"제목과 링크 복사\"><svg class=\"ds-bundle-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>복사</button></li><li class=\"ds-bundle-item\"><span class=\"ds-bundle-source\"><span class=\"ds-bundle-outlet\">아이티비즈</span><time class=\"ds-bundle-time\" datetime=\"11:31\">11:31</time></span><a class=\"ds-bundle-title\" href=\"#\">LG전자, '피지컬 AI' 글로벌 안전 인증 획득…로봇 사업 가속</a><button class=\"ds-bundle-copy\" type=\"button\" aria-label=\"제목과 링크 복사\"><svg class=\"ds-bundle-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>복사</button></li></ol><button class=\"ds-bundle-rest\" type=\"button\">그 밖 73곳 더 보기<svg class=\"ds-bundle-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div>",
+      "css": ".ds-bundle { padding: 4px 6px 2px 16px; border-radius: var(--radius-panel); background: var(--color-fold); color: var(--color-ink); font: 400 var(--text-sm) / 1.5 var(--font-sans); animation: ds-unfold var(--duration-normal) var(--ease-out-expo); } @keyframes ds-unfold { from { opacity: 0; transform: translateY(-4px); } } @media (prefers-reduced-motion: reduce) { .ds-bundle { animation: none; } } .ds-bundle-list { margin: 0; padding: 0; list-style: none; } .ds-bundle-item { display: grid; grid-template-columns: 172px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; min-height: 36px; padding: 4px 0; border-bottom: 1px solid var(--color-rule); font-size: 0.84375rem; } .ds-bundle-source { display: grid; grid-template-columns: minmax(0, 1fr) 76px; column-gap: 12px; align-items: baseline; } .ds-bundle-outlet { overflow: hidden; color: var(--color-ink-soft); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .ds-bundle-time { color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-bundle-title { color: inherit; font: 500 var(--text-base) / 1.45 var(--font-serif); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.24em; } .ds-bundle-title:hover { text-decoration: underline; text-decoration-color: var(--color-stamp); } .ds-bundle-copy { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border: 0; border-radius: 6px; background: none; color: var(--color-muted); font: 500 var(--text-xs) / 1.5 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-bundle-copy:hover { background: var(--color-rule); color: var(--color-ink); } .ds-bundle-copy:active { transform: translateY(1px); } .ds-bundle-rest { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0; border: 0; background: none; color: var(--color-stamp); font: 600 0.84375rem / 1.5 var(--font-sans); cursor: pointer; } .ds-bundle-rest:hover { text-decoration: underline; } .ds-bundle-title:focus-visible, .ds-bundle-copy:focus-visible, .ds-bundle-rest:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; } .ds-bundle-icon { width: 15px; height: 15px; flex: none; }"
+    },
+    {
+      "name": "Failure Notice",
+      "kind": "card",
+      "refersTo": "notice-failure",
+      "description": "Takes the place of the list when no stories could be fetched. It names the problem and offers the retry button.",
+      "html": "<div class=\"ds-notice\"><svg class=\"ds-notice-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg><p class=\"ds-notice-title\">구글 뉴스에 연결하지 못했습니다</p><p class=\"ds-notice-body\">잠시 뒤에 다시 받아 주세요.</p><button class=\"ds-notice-action\" type=\"button\">다시 받아오기</button></div>",
+      "css": ".ds-notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 18px 20px; border-radius: var(--radius-panel); background: var(--color-danger-soft); color: var(--color-ink); font: 400 var(--text-sm) / 1.5 var(--font-sans); } .ds-notice-icon { width: 20px; height: 20px; margin-top: 2px; color: var(--color-danger); } .ds-notice-title { margin: 0; font: 700 1rem / 1.5 var(--font-sans); } .ds-notice-body { grid-column: 2; margin: 0; color: var(--color-ink-soft); } .ds-notice-action { grid-column: 2; justify-self: start; height: 34px; margin-top: 12px; padding: 0 14px; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-paper-raised); color: var(--color-ink); font: 600 var(--text-sm) / 1.5 var(--font-sans); cursor: pointer; transition: border-color var(--duration-fast) ease-out, transform var(--duration-fast) ease-out; } .ds-notice-action:hover { border-color: var(--color-ink); } .ds-notice-action:active { transform: translateY(1px); } .ds-notice-action:focus-visible { outline: 2px solid var(--color-stamp); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "조간 스크랩 철 (The Morning Clipping File)",
+    "overview": "A PR team keeps a clipping file each morning, and this product is that file as a working tool. A binder-coloured frame holds one sheet of cool copy paper. Stories run down the sheet as ruled lines, one line per story, with every outlet that carried the story folded under it. A fluorescent highlighter marks the titles that were not there on the last visit. Older stories lie on the desk beside the sheet, grouped under blue date stamps.\n\nThe surface is built for operating. A marketing team opens it several times a day on office PCs and phones to scan what is new, open the original and copy a title with its link. The interface is dense and quiet, with 14px interface text, 19px serif headlines, hairline rules between rows and controls that stay flat. Each article shows a title, an outlet, a time and a link. The screen carries no thumbnails and no article text. The build is light only (`color-scheme: light`) and has no dark theme.\n\nThe product must not read as an official LG page, and it carries no LG logo. The wordmark is the product name set in serif. It comes from `PRODUCT_NAME`, currently \"소식통\", which is a working name.",
+    "keyCharacteristics": [
+      "A binder shell over a paper sheet, with a desk-tinted second column.",
+      "Serif for press headlines and the wordmark, gothic for the product's own words.",
+      "Ruled story rows, with no card around a story.",
+      "One fluorescent yellow with one job.",
+      "Stamp blue for dates, counts, folds and focus.",
+      "One authored motion, the highlighter stroke.",
+      "Light theme only."
+    ],
+    "rules": [
+      {
+        "name": "The One Highlighter Rule",
+        "body": "Highlighter yellow has one job, the band behind the title of a story that was not there on the last visit. The favicon depicts that band. No button, badge, background, hover state or status may use it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Blue Rule",
+        "body": "Stamp blue carries date stamps, counts, the \"새 소식\" badge, fold chips, \"더 보기\" buttons, hover underlines, selection, the caret and focus on paper. In the build it appears as text, as 1px and 1.5px borders, as the focus outline and as the selection colour. An open fold chip is filled with stamp wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Binder Frame Rule",
+        "body": "Binder is the colour of the frame, meaning the header, the tabs and the ground behind the lock sheet. On paper it appears in two places, the 열기 button and the toast. Focus outlines inside the header switch to paper white so they stay visible, and the selected tab keeps a stamp-blue outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Press Voice Rule",
+        "body": "Serif is for article titles and the wordmark. Section headings, captions, counts and controls are sans, including \"새로 올라온 기사\" and \"지난 기사\".",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every `time` element and the summary line use tabular numerals (`font-variant-numeric: tabular-nums`), so the time column lines up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sheet-on-a-Surface Rule",
+        "body": "A shadow means a sheet is lying on something, which is the paper column on the desk, the lock sheet on the binder or the toast over the page. Rows and controls are flat in every state. Hover and press add no shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep highlighter yellow (#f4ff3d) for the band behind a new story's title, and pair it with the \"새 소식\" badge.",
+      "Do set article titles and the wordmark in Noto Serif KR, and set everything the product itself says in Noto Sans KR.",
+      "Do give each story one row and separate rows with 1px hairline rules (#d8dfde).",
+      "Do use tabular numerals for every time and count.",
+      "Do keep binder (#0e3a45) on the frame, which is the header, the tabs and the lock-screen ground.",
+      "Do show the result of an action in the control that took it, as 복사 does with \"복사함\" and \"복사 안 됨\".",
+      "Do put the failure notice in place of the list when stories could not be fetched.",
+      "Do extend hit areas to 44px on coarse pointers with an invisible `::after`.",
+      "Do switch off the highlighter draw and the bundle unfold under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't use highlighter yellow for buttons, badges, backgrounds, hover states or status.",
+      "Don't add count chips to the company tabs, and don't prefetch the tab links.",
+      "Don't wrap a story in a card or give it a thumbnail.",
+      "Don't replay the highlighter stroke on a story that has already been drawn.",
+      "Don't add a shadow to a row or a control, on hover or at rest.",
+      "Don't set the product's own headings, captions or controls in serif.",
+      "Don't use the LG logo or make the product read as an official LG page."
+    ]
+  }
+}

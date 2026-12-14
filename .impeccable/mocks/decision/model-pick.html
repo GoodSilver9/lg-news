@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>소식통 · LG전자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F8F7;--ink:#191C20;--hi:#F4FF3D;--blue:#2443C9;--binder:#0E3A45;--back:#E7EDEC;--line:#D8DFDE;--mute:#536168;--tint:#A9C4C7;--serif:'Noto Serif KR','AppleMyungjo',serif;--sans:'Noto Sans KR','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:1440px;height:900px;overflow:hidden;margin:0}
+body{display:grid;grid-template-rows:52px 40px 1fr;font:400 14px/1.5 var(--sans);color:var(--ink);background:var(--binder);word-break:keep-all;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top :focus-visible,.firms :focus-visible{outline-color:var(--paper)}
+a{color:inherit;text-decoration:none;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{text-decoration:underline;text-decoration-color:var(--blue)}
+ul,ol{list-style:none;padding:0}
+button{display:inline-flex;align-items:center;font:inherit;color:inherit;white-space:nowrap;cursor:pointer}
+.sprite{position:absolute;width:0;height:0}
+.ic{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* shell: binder */
+.top,.firms{display:flex;align-items:center;padding:0 40px 0 48px;color:var(--paper)}
+.brand{font:700 22px/1 var(--serif)}
+.sync{display:flex;align-items:center;gap:14px;margin-left:auto;color:var(--tint)}
+.sync time{margin-left:4px;color:var(--paper);font-weight:600;font-variant-numeric:tabular-nums}
+.btn{height:34px;padding:0 14px 0 11px;gap:7px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(1px)}
+.firms{align-items:flex-end}
+.tabs{display:flex;gap:2px;margin-left:-18px}
+.tab{height:40px;padding:0 18px;gap:9px;border:0;border-radius:9px 9px 0 0;background:none;color:#C5D8DA;font-size:15px;font-weight:500}
+.tab:hover{background:rgba(246,248,247,.1);color:var(--paper)}
+.tab .n{min-width:22px;padding:0 6px;border-radius:11px;background:rgba(246,248,247,.15);color:#E4EEED;font-size:13px;font-weight:600;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);font-weight:700}
+.tab[aria-selected=true] .n{background:var(--blue);color:#fff}
+.today{margin-left:auto;align-self:center;color:var(--tint);font-variant-numeric:tabular-nums}
+
+/* work areas */
+main{display:grid;grid-template-columns:1fr 520px;min-height:0;background:var(--paper)}
+.new{position:relative;z-index:1;padding:24px 44px 0 48px;background:var(--paper);box-shadow:14px 0 30px -14px rgba(14,58,69,.3)}
+.past{padding:24px 40px 0 36px;background:var(--back)}
+.head{display:flex;align-items:baseline;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.past .head{border-color:#CBD5D4}
+h2{font:700 22px/30px var(--sans);letter-spacing:-.02em}
+.past h2{font-size:18px}
+.scope,.sum{color:var(--mute)}
+.sum{margin-left:auto;font-variant-numeric:tabular-nums}
+.sum b{color:var(--blue)}
+
+/* A: story rows */
+.row{display:grid;grid-template-columns:78px 1fr auto;column-gap:20px;align-items:baseline;padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.when{font-size:15px;font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.when small{margin-right:5px;font-size:13px;font-weight:400;color:var(--mute)}
+.ttl{font:600 19px/1.52 var(--serif);letter-spacing:-.012em}
+/* signature: one highlighter pass behind a new story's title */
+.hi{padding:0 .36em;margin:0 -.36em;border-radius:.9em .3em .7em .4em/.6em .9em .5em .8em;background:linear-gradient(100deg,transparent 2px,var(--hi) 4px,var(--hi) calc(100% - 11px),color-mix(in srgb,var(--hi) 45%,transparent) calc(100% - 5px),transparent calc(100% - 1px)) 0 66%/100% 76% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.meta{display:flex;align-items:center;gap:9px;min-height:24px;margin-top:3px;font-size:13.5px;color:var(--mute)}
+.src{font-weight:600;color:#2C363B}
+.fresh{padding:0 6px;border:1px solid var(--blue);border-radius:4px;color:var(--blue);font-size:13px;font-weight:700;line-height:19px}
+.fold{height:24px;padding:0 5px 0 9px;gap:1px;border:1px solid #B9C4EC;border-radius:12px;background:none;color:var(--blue);font-size:13px;font-weight:600}
+.fold:hover{border-color:var(--blue)}
+.fold[aria-expanded=true]{background:#E1E7FA}
+.fold[aria-expanded=true] .ic{transform:rotate(180deg)}
+.copy{height:32px;padding:0 12px 0 10px;gap:6px;border:1px solid #BFCAC9;border-radius:7px;background:#fff;font-size:13.5px;font-weight:600}
+.copy:hover{border-color:var(--blue);color:var(--blue)}
+.copy:active,.ghost:active{transform:translateY(1px)}
+.bundle{grid-column:2/-1;margin-top:10px;padding:4px 6px 2px 16px;border-radius:10px;background:#EAEFEE}
+.bundle li{display:grid;grid-template-columns:76px 42px 1fr auto;column-gap:12px;align-items:center;min-height:36px;border-bottom:1px solid #DAE1E0;font-size:13.5px}
+.bundle time{color:var(--mute);font-variant-numeric:tabular-nums}
+.bundle a{font:500 15px/1.45 var(--serif)}
+.ghost{height:28px;padding:0 9px;gap:5px;border:0;border-radius:6px;background:none;color:var(--mute);font-size:13px;font-weight:500}
+.ghost:hover{background:#D8E0DF;color:var(--ink)}
+.rest{height:36px;padding:0;gap:2px;border:0;background:none;color:var(--blue);font-size:13.5px;font-weight:600}
+.rest:hover{text-decoration:underline}
+
+/* B: past stories by date */
+.day{margin-top:22px}
+.day h3{display:flex;align-items:center;gap:10px;margin-bottom:3px;font:400 13.5px/1 var(--sans);color:var(--mute)}
+.stamp{padding:5px 8px;border:1.5px solid var(--blue);border-radius:3px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;transform:rotate(-1.4deg)}
+.day:nth-child(odd) .stamp{transform:rotate(1deg)}
+.item{padding:8px 0 7px;text-wrap:balance}
+.item a{font:600 15.5px/1.5 var(--serif)}
+.item .meta{margin-top:1px}
+.item .ghost{margin:0 -9px 0 auto}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+<header class="top">
+<h1 class="brand">소식통</h1>
+<div class="sync"><span>마지막 갱신<time datetime="2026-12-14T10:34">10:34</time></span>
+<button class="btn" type="button"><svg class="ic"><use href="#i-sync"/></svg>갱신</button></div>
+</header>
+<nav class="firms" aria-label="회사">
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" aria-label="LG전자, 새 기사 3건">LG전자<span class="n">3</span></button>
+<button class="tab" role="tab" aria-selected="false" aria-label="삼성전자, 새 기사 7건">삼성전자<span class="n">7</span></button>
+<button class="tab" role="tab" aria-selected="false" aria-label="SK하이닉스, 새 기사 5건">SK하이닉스<span class="n">5</span></button>
+<button class="tab" role="tab" aria-selected="false" aria-label="현대자동차, 새 기사 2건">현대자동차<span class="n">2</span></button>
+</div>
+<time class="today" datetime="2026-12-14">2026년 12월 14일 월요일</time>
+</nav>
+<main>
+<section class="new" aria-labelledby="h-new">
+<div class="head"><h2 id="h-new">새로 올라온 기사</h2><span class="scope">최근 24시간</span><p class="sum">소식 <b>6</b>건 · 기사 <b>41</b>건</p></div>
+<ul>
+<li class="row"><time class="when" datetime="2026-12-14T10:06">10:06</time>
+<div><h3 class="ttl"><a href="#"><span class="hi">빈 세탁통 흔들 때 물소리…LG 통돌이 속 염수 밸런서</span></a></h3>
+<p class="meta"><span class="fresh">새 기사</span><span class="src">비건뉴스</span></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li class="row"><time class="when" datetime="2026-12-14T10:00">10:00</time>
+<div><h3 class="ttl"><a href="#"><span class="hi">LG전자, 피지컬 AI 글로벌 안전 인증 획득…로봇 상용화 속도</span></a></h3>
+<p class="meta"><span class="fresh">새 기사</span><span class="src">연합뉴스</span><button class="fold" type="button" aria-expanded="true" aria-controls="bundle-1">외 30곳<svg class="ic"><use href="#i-chev"/></svg></button></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button>
+<div class="bundle" id="bundle-1"><ol>
+<li><span class="src">조선일보</span><time>10:03</time><a href="#">LG전자, 피지컬 AI 글로벌 안전 인증 획득…로봇 상용화 속도</a><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li><span class="src">동아일보</span><time>10:01</time><a href="#">LG전자, 피지컬 AI 기술 글로벌 안전 인증 취득</a><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li><span class="src">이데일리</span><time>10:00</time><a href="#">LG전자, 로봇 AI 첫 UL 안전 인증…테네시 공장 실증 데이터 활용</a><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li><span class="src">헤럴드경제</span><time>10:00</time><a href="#">LG전자 ‘클로이드’, 피지컬 AI 글로벌 안전 인증 획득</a><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+</ol><button class="rest" type="button">그 밖 26곳 더 보기<svg class="ic"><use href="#i-chev"/></svg></button></div></li>
+<li class="row"><time class="when" datetime="2026-12-14T08:13">08:13</time>
+<div><h3 class="ttl"><a href="#"><span class="hi">LG전자, AI 냉각사업 가치 6조원…목표가 25만원 유지-iM</span></a></h3>
+<p class="meta"><span class="fresh">새 기사</span><span class="src">마켓인</span></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li class="row"><time class="when" datetime="2026-12-13T17:54"><small>어제</small>17:54</time>
+<div><h3 class="ttl"><a href="#">중고도 아닌데 "LG 가전이 20만원대?"…깜짝 승부수 통했다</a></h3>
+<p class="meta"><span class="src">한국경제</span></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li class="row"><time class="when" datetime="2026-12-13T13:30"><small>어제</small>13:30</time>
+<div><h3 class="ttl"><a href="#">‘외산 무덤’ 뚫은 LG전자…日·中 ‘베끼기 제품’ 제치고 초격차 돌풍</a></h3>
+<p class="meta"><span class="src">디지털타임스</span></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+<li class="row"><time class="when" datetime="2026-12-13T10:00"><small>어제</small>10:00</time>
+<div><h3 class="ttl"><a href="#">LG전자, TV로 보는 예술작품에 인도 컬렉션 35점 추가</a></h3>
+<p class="meta"><span class="src">연합뉴스</span><button class="fold" type="button" aria-expanded="false">외 5곳<svg class="ic"><use href="#i-chev"/></svg></button></p></div>
+<button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></li>
+</ul>
+</section>
+<section class="past" aria-labelledby="h-past">
+<div class="head"><h2 id="h-past">지난 기사</h2><span class="scope">최근 7일</span></div>
+<div class="day"><h3><time class="stamp" datetime="2026-12-12">2026.12.12 土</time>토요일</h3><ul>
+<li class="item"><a href="#">삼성·LG, 고급 가전도 할인 경쟁…프리미엄 전략 시험대</a>
+<p class="meta"><span class="src">Daum</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+</ul></div>
+<div class="day"><h3><time class="stamp" datetime="2026-12-11">2026.12.11 金</time>금요일</h3><ul>
+<li class="item"><a href="#">‘LG전자 흉기난동 2명 부상’ 협력업체 직원, 1심 징역 8년</a>
+<p class="meta"><span class="src">KBS 뉴스</span><button class="fold" type="button" aria-expanded="false">외 2곳<svg class="ic"><use href="#i-chev"/></svg></button><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+<li class="item"><a href="#">류재철 LG전자 '로봇 사업 원년' 선언 무색, 표준 없는 액추에이터 시장서 일단 '샘플 공급'만</a>
+<p class="meta"><span class="src">비즈니스포스트</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+<li class="item"><a href="#">LG CNS·LG엔솔·LG전자 침해조사 민관합동조사단 구성</a>
+<p class="meta"><span class="src">보안뉴스</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+</ul></div>
+<div class="day"><h3><time class="stamp" datetime="2026-12-10">2026.12.10 木</time>목요일</h3><ul>
+<li class="item"><a href="#">[단독]LG전자, 실리콘밸리에 해외 첫 로봇 전진기지… 북미시장 공략</a>
+<p class="meta"><span class="src">동아일보</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+<li class="item"><a href="#">삼성전자도 제치고 ‘LG전자’ 앞다퉈 담아 [주식 초고수는 지금]</a>
+<p class="meta"><span class="src">매일경제</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+<li class="item"><a href="#">LG전자 플래그십 D5, 2027년 새로운 시작을 알리는 ‘PREMIER OPENING’ 사전예약 진행</a>
+<p class="meta"><span class="src">Chosunbiz</span><button class="ghost" type="button"><svg class="ic"><use href="#i-copy"/></svg>복사</button></p></li>
+</ul></div>
+</section>
+</main>
+</body>
+</html>
