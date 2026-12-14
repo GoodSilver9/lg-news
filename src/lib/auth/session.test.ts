@@ -65,8 +65,9 @@ describe("readLock", () => {
     });
   });
 
-  test("짧은 비밀번호를 넣으면 열지 않고 설정 오류로 알린다", () => {
-    expect(readLock({ SITE_PASSWORD: "short-pw-11" })).toEqual({ kind: "misconfigured" });
+  test("12자보다 짧은 값은 없는 것으로 치고 잠그지 않는다", () => {
+    expect(readLock({ SITE_PASSWORD: "short-pw-11" })).toEqual({ kind: "open" });
+    expect(readLock({ SITE_PASSWORD: "1234" })).toEqual({ kind: "open" });
   });
 
   test("SESSION_SECRET 만 있고 비밀번호가 없으면 잠그지 않는다", () => {

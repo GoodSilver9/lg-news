@@ -3,7 +3,6 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
-  MIN_PASSWORD_LENGTH,
   SESSION_COOKIE,
   SESSION_MAX_AGE_SECONDS,
   createSessionToken,
@@ -31,11 +30,6 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
   const lock = readLock();
   // 잠그지 않았으면 잠금 화면을 거칠 일이 없다.
   if (lock.kind === "open") redirect("/");
-  if (lock.kind === "misconfigured") {
-    return {
-      error: `SITE_PASSWORD가 ${MIN_PASSWORD_LENGTH}자보다 짧습니다. ${MIN_PASSWORD_LENGTH}자 이상으로 바꾸세요. 잠금을 쓰지 않으려면 이 변수를 지우세요.`,
-    };
-  }
   const { password, sessionKey } = lock;
 
   const key = await clientKey();

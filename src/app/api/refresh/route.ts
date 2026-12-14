@@ -41,7 +41,6 @@ function isSameOrigin(request: Request): boolean {
 async function isAllowed(): Promise<boolean> {
   const lock = readLock();
   if (lock.kind === "open") return true;
-  if (lock.kind === "misconfigured") return false;
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   return isValidSession(token, lock.sessionKey);
 }

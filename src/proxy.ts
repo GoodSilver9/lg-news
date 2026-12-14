@@ -7,7 +7,7 @@ const LOGIN_PATH = "/login";
 const PUBLIC_PATHS: ReadonlySet<string> = new Set([LOGIN_PATH, "/icon.svg", "/favicon.ico"]);
 
 /**
- * 잠금을 켰을 때(SITE_PASSWORD 를 넣었을 때)만 일한다.
+ * 잠금을 켰을 때(SITE_PASSWORD 에 12자 이상을 넣었을 때)만 일한다.
  * 그때는 비밀번호를 넣지 않은 요청을 화면과 API 모두 여기서 돌려보낸다.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (PUBLIC_PATHS.has(pathname)) return NextResponse.next();
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  if (lock.kind === "locked" && (await isValidSession(token, lock.sessionKey))) return NextResponse.next();
+  if (await isValidSession(token, lock.sessionKey)) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ success: false, error: "unauthorized" }, { status: 401 });

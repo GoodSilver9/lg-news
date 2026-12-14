@@ -41,7 +41,7 @@ npm run dev
 
 기본은 잠그지 않습니다. 주소를 아는 사람은 누구나 볼 수 있습니다.
 
-잠그려면 Vercel의 Project Settings → Environment Variables에 `SITE_PASSWORD`를 넣고 다시 배포합니다. 12자 이상이어야 합니다. 짧은 값을 넣으면 화면이 열리지 않고 고치라는 안내가 나옵니다.
+잠그려면 Vercel의 Project Settings → Environment Variables에 `SITE_PASSWORD`를 넣고 다시 배포합니다. 12자 이상이어야 합니다. 그보다 짧은 값은 없는 것으로 치고 잠그지 않습니다.
 
 `SESSION_SECRET`은 넣지 않아도 동작합니다. 넣어 두면 로그인 쿠키가 새더라도 비밀번호를 짐작할 수 없습니다. 값은 `openssl rand -hex 32`로 만듭니다.
 

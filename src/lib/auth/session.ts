@@ -29,20 +29,17 @@ export function readSessionKey(env: Env = process.env): string | null {
 
 export type Lock =
   | { readonly kind: "open" }
-  | { readonly kind: "locked"; readonly password: string; readonly sessionKey: string }
-  | { readonly kind: "misconfigured" };
+  | { readonly kind: "locked"; readonly password: string; readonly sessionKey: string };
 
 /**
- * 화면을 잠글지 정한다.
- * SITE_PASSWORD 를 넣지 않으면 잠그지 않는다(open).
- * 넣었는데 12자보다 짧으면 연 채로 두지 않는다. 잠근 채로 두고 고치는 법을 안내한다(misconfigured).
+ * 화면을 잠글지 정한다. 기본은 잠그지 않는다.
+ * SITE_PASSWORD 에 12자 이상의 값을 넣었을 때만 잠근다. 비어 있거나 그보다 짧은 값은 없는 것으로 친다.
+ * (사용자가 2026-12-14 에 잠금을 빼기로 했다. 짧은 값이 남아 있어도 화면이 열려야 한다.)
  */
 export function readLock(env: Env = process.env): Lock {
-  if (!env.SITE_PASSWORD?.trim()) return { kind: "open" };
-
   const password = readSitePassword(env);
   const sessionKey = readSessionKey(env);
-  return password && sessionKey ? { kind: "locked", password, sessionKey } : { kind: "misconfigured" };
+  return password && sessionKey ? { kind: "locked", password, sessionKey } : { kind: "open" };
 }
 
 async function hmacHex(secret: string, message: string): Promise<string> {
