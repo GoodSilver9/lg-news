@@ -15,12 +15,11 @@
 ## 내 컴퓨터에서 실행
 
 ```bash
-cp .env.example .env.local   # SITE_PASSWORD 값을 넣습니다
 npm install
 npm run dev
 ```
 
-브라우저에서 http://localhost:3000 을 엽니다.
+브라우저에서 http://localhost:3000 을 엽니다. 잠금을 시험하려면 `.env.example`을 `.env.local`로 복사해 `SITE_PASSWORD`에 값을 넣습니다.
 
 ## 회사 추가
 
@@ -35,10 +34,14 @@ npm run dev
 ## Vercel 배포
 
 1. GitHub 레포의 main 브랜치를 Vercel 프로젝트에 연결합니다.
-2. Project Settings의 Environment Variables에 `SITE_PASSWORD`를 넣습니다. 12자 이상이어야 합니다.
+2. main에 푸시하면 배포됩니다.
 3. 배포한 주소에서 갱신 버튼을 눌러 기사가 들어오는지 확인합니다.
 
-`SITE_PASSWORD`가 없거나 12자보다 짧으면 아무도 들어올 수 없습니다.
+## 잠금 (선택)
+
+기본은 잠그지 않습니다. 주소를 아는 사람은 누구나 볼 수 있습니다.
+
+잠그려면 Vercel의 Project Settings → Environment Variables에 `SITE_PASSWORD`를 넣고 다시 배포합니다. 12자 이상이어야 합니다. 짧은 값을 넣으면 화면이 열리지 않고 고치라는 안내가 나옵니다.
 
 `SESSION_SECRET`은 넣지 않아도 동작합니다. 넣어 두면 로그인 쿠키가 새더라도 비밀번호를 짐작할 수 없습니다. 값은 `openssl rand -hex 32`로 만듭니다.
 
@@ -70,7 +73,7 @@ npm run dev
 | 위치 | 내용 |
 | --- | --- |
 | `src/lib/news` | 기사 받아오기, 묶기, 최신·지난 구분, 시각 표시 |
-| `src/lib/auth` | 비밀번호 잠금 |
+| `src/lib/auth` | 비밀번호 잠금(선택) |
 | `src/components/board` | 기사 목록 화면 |
 | `src/app` | 주소별 화면과 갱신 API |
-| `src/proxy.ts` | 비밀번호를 넣지 않은 요청을 잠금 화면으로 보냄 |
+| `src/proxy.ts` | 잠금을 켰을 때, 비밀번호를 넣지 않은 요청을 잠금 화면으로 보냄 |

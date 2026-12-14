@@ -8,8 +8,7 @@ import {
   SESSION_MAX_AGE_SECONDS,
   createSessionToken,
   passwordMatches,
-  readSessionKey,
-  readSitePassword,
+  readLock,
 } from "@/lib/auth/session";
 import { clientKeyFrom, createRateLimiter } from "@/lib/rate-limit";
 
@@ -29,13 +28,15 @@ async function clientKey(): Promise<string> {
 }
 
 export async function login(_previous: LoginState, formData: FormData): Promise<LoginState> {
-  const password = readSitePassword();
-  const sessionKey = readSessionKey();
-  if (!password || !sessionKey) {
+  const lock = readLock();
+  // 잠그지 않았으면 잠금 화면을 거칠 일이 없다.
+  if (lock.kind === "open") redirect("/");
+  if (lock.kind === "misconfigured") {
     return {
-      error: `비밀번호가 설정되지 않았거나 ${MIN_PASSWORD_LENGTH}자보다 짧습니다. 관리자에게 SITE_PASSWORD 설정을 요청하세요.`,
+      error: `SITE_PASSWORD가 ${MIN_PASSWORD_LENGTH}자보다 짧습니다. ${MIN_PASSWORD_LENGTH}자 이상으로 바꾸세요. 잠금을 쓰지 않으려면 이 변수를 지우세요.`,
     };
   }
+  const { password, sessionKey } = lock;
 
   const key = await clientKey();
   const decision = loginLimiter.check(key);

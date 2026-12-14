@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { SESSION_COOKIE, isValidSession, readSessionKey } from "@/lib/auth/session";
+import { SESSION_COOKIE, isValidSession, readLock } from "@/lib/auth/session";
 import { newsTag } from "@/lib/news/cache";
 import { findCompany } from "@/lib/news/companies";
 import { loadNews } from "@/lib/news/load";
@@ -37,6 +37,15 @@ function isSameOrigin(request: Request): boolean {
   }
 }
 
+/** 잠금을 켰으면 로그인한 요청만 받는다. 잠그지 않았으면 누구나 갱신할 수 있다. */
+async function isAllowed(): Promise<boolean> {
+  const lock = readLock();
+  if (lock.kind === "open") return true;
+  if (lock.kind === "misconfigured") return false;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return isValidSession(token, lock.sessionKey);
+}
+
 async function readCompanyId(request: Request): Promise<string | null> {
   try {
     const text = await request.text();
@@ -52,9 +61,7 @@ async function readCompanyId(request: Request): Promise<string | null> {
 
 /** 갱신 버튼이 부른다. 캐시를 거치지 않고 구글 뉴스에서 바로 받아온다. */
 export async function POST(request: Request): Promise<NextResponse> {
-  const key = readSessionKey();
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!key || !(await isValidSession(token, key)) || !isSameOrigin(request)) {
+  if (!isSameOrigin(request) || !(await isAllowed())) {
     return respond({ success: false, error: "unauthorized" }, 401);
   }
 

@@ -9,7 +9,7 @@ const encoder = new TextEncoder();
 
 type Env = Readonly<Record<string, string | undefined>>;
 
-/** 화면 잠금 비밀번호. 없거나 12자보다 짧으면 null이고, 그때는 아무도 들어올 수 없다. */
+/** 화면 잠금 비밀번호. 없거나 12자보다 짧으면 null이다. 잠글지 말지는 readLock 이 정한다. */
 export function readSitePassword(env: Env = process.env): string | null {
   const value = env.SITE_PASSWORD?.trim();
   return value && value.length >= MIN_PASSWORD_LENGTH ? value : null;
@@ -25,6 +25,24 @@ export function readSessionKey(env: Env = process.env): string | null {
   if (!password) return null;
   const secret = env.SESSION_SECRET?.trim();
   return secret ? `${secret}:${password}` : password;
+}
+
+export type Lock =
+  | { readonly kind: "open" }
+  | { readonly kind: "locked"; readonly password: string; readonly sessionKey: string }
+  | { readonly kind: "misconfigured" };
+
+/**
+ * 화면을 잠글지 정한다.
+ * SITE_PASSWORD 를 넣지 않으면 잠그지 않는다(open).
+ * 넣었는데 12자보다 짧으면 연 채로 두지 않는다. 잠근 채로 두고 고치는 법을 안내한다(misconfigured).
+ */
+export function readLock(env: Env = process.env): Lock {
+  if (!env.SITE_PASSWORD?.trim()) return { kind: "open" };
+
+  const password = readSitePassword(env);
+  const sessionKey = readSessionKey(env);
+  return password && sessionKey ? { kind: "locked", password, sessionKey } : { kind: "misconfigured" };
 }
 
 async function hmacHex(secret: string, message: string): Promise<string> {

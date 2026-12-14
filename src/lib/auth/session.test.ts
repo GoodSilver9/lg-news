@@ -5,6 +5,7 @@ import {
   createSessionToken,
   isValidSession,
   passwordMatches,
+  readLock,
   readSessionKey,
   readSitePassword,
 } from "./session";
@@ -47,6 +48,29 @@ describe("readSessionKey", () => {
 
   test("비밀번호가 없으면 서명 값도 없다", () => {
     expect(readSessionKey({ SESSION_SECRET: "random-secret" })).toBeNull();
+  });
+});
+
+describe("readLock", () => {
+  test("비밀번호를 넣지 않으면 잠그지 않는다", () => {
+    expect(readLock({})).toEqual({ kind: "open" });
+    expect(readLock({ SITE_PASSWORD: "   " })).toEqual({ kind: "open" });
+  });
+
+  test("12자 이상의 비밀번호를 넣으면 그 비밀번호로 잠근다", () => {
+    expect(readLock({ SITE_PASSWORD: PASSWORD })).toEqual({
+      kind: "locked",
+      password: PASSWORD,
+      sessionKey: PASSWORD,
+    });
+  });
+
+  test("짧은 비밀번호를 넣으면 열지 않고 설정 오류로 알린다", () => {
+    expect(readLock({ SITE_PASSWORD: "short-pw-11" })).toEqual({ kind: "misconfigured" });
+  });
+
+  test("SESSION_SECRET 만 있고 비밀번호가 없으면 잠그지 않는다", () => {
+    expect(readLock({ SESSION_SECRET: "random-secret" })).toEqual({ kind: "open" });
   });
 });
 
